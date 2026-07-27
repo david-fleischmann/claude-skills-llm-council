@@ -4,7 +4,14 @@ A Claude skill that turns one question into five expert opinions, plus a final v
 
 Built by [Ole Lehmann](https://x.com/itsolelehmann). Based on Andrej Karpathy's [LLM Council](https://github.com/karpathy/llm-council) methodology.
 
-Works in **Claude Code** and **Claude Cowork** (claude.ai).
+Works in **Claude Code**, **Claude Cowork** (claude.ai), and the **plain claude.ai chat**.
+
+> **About this fork.** This is a fork of [Ole Lehmann's original](https://github.com/aiwithremy/claude-skills-llm-council), maintained by [David Fleischmann](https://github.com/david-fleischmann), with two changes:
+>
+> - A **chat-mode fallback**. The original needs sub-agents, which exist in Claude Code and Cowork but not in the plain claude.ai chat. This version checks the environment first: in Code/Cowork it runs exactly like the original, and in the plain chat it runs a single-response version so the skill still works. The peer review in chat mode is simulated rather than genuinely blind, and the skill states that openly.
+> - A small fix that removes a leftover instruction telling the model to produce an HTML report, which contradicted the "present the verdict in chat" step.
+>
+> Both changes are also offered back to Ole as pull requests. If you want the untouched original, use [the upstream repo](https://github.com/aiwithremy/claude-skills-llm-council).
 
 ---
 
@@ -50,6 +57,18 @@ The council shines when there's genuine uncertainty and the cost of a bad call i
 
 ---
 
+## Quick install (Claude Code, one line)
+
+If you use Claude Code, clone it straight into your personal skills folder:
+
+```bash
+git clone https://github.com/david-fleischmann/claude-skills-llm-council.git ~/.claude/skills/llm-council
+```
+
+Start a new Claude Code session and the `llm-council` skill is available. To pull later updates: `git -C ~/.claude/skills/llm-council pull`.
+
+---
+
 ## How to install it (no terminal needed)
 
 Pick whichever option feels easier. Both work in Claude Code and Claude Cowork.
@@ -58,7 +77,7 @@ Pick whichever option feels easier. Both work in Claude Code and Claude Cowork.
 
 Open a new chat in Claude and paste this in:
 
-> Please install this Claude skill for me. The SKILL.md file lives in this GitHub repo: https://github.com/aiwithremy/claude-skills-llm-council
+> Please install this Claude skill for me. The SKILL.md file lives in this GitHub repo: https://github.com/david-fleischmann/claude-skills-llm-council
 >
 > Set it up so I can start using it. Walk me through anything you need from me.
 
@@ -96,4 +115,4 @@ This skill was built by [Ole Lehmann](https://x.com/itsolelehmann). Go follow hi
 
 The methodology is adapted from Andrej Karpathy's [LLM Council](https://github.com/karpathy/llm-council).
 
-This repo just makes it easier to share with friends who want to try it.
+This fork, maintained by [David Fleischmann](https://github.com/david-fleischmann), adds the chat-mode fallback and the HTML-report fix described at the top. All original credit stays with Ole.
